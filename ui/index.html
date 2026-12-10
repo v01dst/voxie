@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voxie</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="appShell">
+  <header id="topbar">
+    <button class="brand" data-view="home" aria-label="Voxie home">
+      <span class="brand-glyph" aria-hidden="true"></span>
+      <span class="brand-text"><b>Voxie</b></span>
+    </button>
+    <nav class="nav-pill" aria-label="Main">
+      <button class="nav-seg nav-live" data-action="dictate"><span class="seg-dot"></span><span id="navLiveLabel">Dictate</span></button>
+      <button class="nav-seg" data-view="home">Studio</button>
+      <button class="nav-seg" data-view="library">Library<span class="nav-count" id="navLibraryCount"></span></button>
+      <button class="nav-seg" data-action="open-file">Files</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="api-dot" id="apiDot" title="API key"></span>
+      <button class="pill-btn" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="procBar" hidden>
+      <div class="proc-row"><span class="spinner"></span><span id="procStage">Working…</span><span id="procPct" class="proc-pct">0%</span></div>
+      <div class="proc-track"><div id="procFill"></div></div>
+      <div id="procPreview" class="proc-preview" dir="auto" hidden></div>
+    </div>
+<!-- HOME -->
+    <section id="view-home" class="view">
+      <div class="hero-stage">
+        <div class="hero-meta"><span>VOICE STUDIO / CAIRO</span><span>LIVE TRANSCRIPTION</span></div>
+        <div class="hero-center">
+          <div class="hero-orb-wrap" aria-hidden="true"><img id="heroOrb" class="hero-orb" src="assets/hero-orb.png" alt="" onerror="this.classList.add('missing')" /><div class="orb-fallback"></div></div>
+          <div class="hero-words">
+            <div class="hero-kicker">VOICE.</div>
+            <h1 class="hero-wordmark">VOXIE<span class="wordmark-dot">.</span></h1>
+          </div>
+        </div>
+        <div class="glass-row">
+          <article class="glass-card" data-view="library" role="button" tabindex="0">
+            <div class="gc-top"><span class="gc-label">Archive</span><span class="gc-index">01</span></div>
+            <div class="gc-glyph flower" aria-hidden="true"></div>
+            <h3 class="gc-title">Library</h3>
+            <p class="gc-desc"><span id="homeTakeCount">0</span> takes</p>
+            <div class="gc-cta"><span>Open archive</span><span class="gc-arrow">↗</span></div>
+          </article>
+          <article class="glass-card glass-card-center" data-action="dictate" role="button" tabindex="0">
+            <div class="gc-top"><span class="gc-label">Live</span><span class="gc-index">02</span></div>
+            <div class="gc-glyph mic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <h3 class="gc-title" id="homeLiveTitle">Start a stream</h3>
+            <p class="gc-desc">Press <b id="homeHotkey">F9</b> anywhere</p>
+            <div class="gc-cta"><span id="homeLiveCta">Begin listening</span><span class="gc-arrow">↗</span></div>
+          </article>
+          <article class="glass-card" data-action="open-file" role="button" tabindex="0">
+            <div class="gc-top"><span class="gc-label">Import</span><span class="gc-index">03</span></div>
+            <div class="gc-glyph plus" aria-hidden="true"></div>
+            <h3 class="gc-title">Transcribe a file</h3>
+            <p class="gc-desc">MP3 · WAV · M4A · video</p>
+            <div class="gc-cta"><span>Choose a file</span><span class="gc-arrow">↗</span></div>
+          </article>
+        </div>
+        <div class="hero-foot">
+          <span>PRESS <b id="homeHotkey2">F9</b> ANYWHERE</span>
+          <span id="heroKeyStatus">NO API KEY</span>
+          <span>© 2026 VOXIE</span>
+        </div>
+      </div>
+      <div class="recent-section">
+        <div class="section-head"><h2 class="micro-head">RECENT TRANSCRIPTS</h2><button class="micro-link" data-view="library">VIEW ALL →</button></div>
+        <div id="recentList" class="take-grid"></div>
+        <div id="recentEmpty" class="empty-takes" hidden>
+          <div class="empty-glyph" aria-hidden="true"></div>
+          <p>Nothing here yet.</p>
+          <p class="muted">Press your hotkey and speak, or import a file.</p>
+        </div>
+      </div>
+    </section>
+<!-- LIVE -->
+    <section id="view-live" class="view" hidden>
+      <div class="page-head">
+        <div><div class="micro">LIVE STREAM</div><h1 class="page-title">LISTEN.</h1></div>
+        <span class="status-pill" id="liveStatusPill">IDLE</span>
+      </div>
+      <div class="live-grid">
+        <div class="live-left">
+          <div class="live-timer" id="liveTimer">00:00</div>
+          <div class="live-status" id="liveStatus">Idle — press your hotkey or the mic button</div>
+          <div class="waveform" id="waveform" aria-hidden="true"></div>
+          <button id="liveMicBtn" class="mic-btn" title="Start / stop dictation" aria-label="Start or stop dictation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <button class="btn-ink" id="btnLiveToggle">Start</button>
+          <div class="hotkey-chip"><span class="key-cap" id="liveHotkey">F9</span><span>anywhere in Windows</span></div>
+          <div class="live-meta">
+            <div><span>MODEL</span><b id="liveModelName">—</b></div>
+            <div><span>MIC</span><b id="liveMicName">Default</b></div>
+            <div><span>OUTPUT</span><b>Focused app</b></div>
+            <div><span>LANGUAGE</span><b id="liveLang">Auto</b></div>
+          </div>
+        </div>
+        <div class="stream-card">
+          <div class="stream-head"><span class="micro">TRANSCRIPT</span><span class="live-dot" id="streamDot"></span></div>
+          <div class="stream-text" id="liveText" dir="auto"><span class="stream-placeholder">Your words will appear here the moment you speak.</span></div>
+          <div class="stream-foot"><span id="liveWords">0 words</span><button class="micro-link" id="btnLiveCopy">COPY</button></div>
+        </div>
+      </div>
+      <div class="tips-row">
+        <div class="tip"><span class="tip-num">01</span><b>Press the hotkey</b><span id="stepHotkey">F9 anywhere — browser, Word, any app.</span></div>
+        <div class="tip"><span class="tip-num">02</span><b>Speak naturally</b><span>Finalized sentences are typed as you talk.</span></div>
+        <div class="tip"><span class="tip-num">03</span><b>Text lands</b><span>Right where your cursor is · saved here too.</span></div>
+      </div>
+    </section>
+
+<!-- LIBRARY -->
+    <section id="view-library" class="view" hidden>
+      <div class="page-head">
+        <div><div class="micro">ARCHIVE</div><h1 class="page-title">LIBRARY</h1></div>
+        <div class="head-right"><span class="micro" id="libraryCount">0 TAKES</span><div class="search-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="librarySearch" type="text" placeholder="Search takes…" /></div></div>
+      </div>
+      <div class="chip-row" id="libraryChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="dictation">Live</button>
+        <button class="chip" data-filter="file">Files</button>
+        <button class="chip" data-filter="bookmarked">Starred</button>
+      </div>
+      <div id="libraryList" class="take-list"></div>
+      <div id="libraryEmpty" class="empty-takes" hidden><div class="empty-glyph" aria-hidden="true"></div><p>Nothing here yet.</p><p class="muted">Your takes will appear here automatically.</p></div>
+    </section>
+<!-- TRANSCRIPT -->
+    <section id="view-transcript" class="view" hidden>
+      <button class="micro-link back-link" id="trBackBtn">← BACK</button>
+      <input id="trTitle" class="tr-title" type="text" value="" aria-label="Transcript title" />
+      <div class="tr-meta" id="trMeta"></div>
+      <div class="tr-actions">
+        <button class="pill-btn" id="btnCopy">Copy</button>
+        <button class="pill-btn" id="btnExportTxt">TXT</button>
+        <button class="pill-btn" id="btnExportMd">MD</button>
+        <button class="pill-btn" id="btnExportSrt">SRT</button>
+        <span class="actions-spacer"></span>
+        <button class="icon-btn" id="btnTrBookmark" title="Bookmark" aria-label="Bookmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <button class="icon-btn danger" id="btnTrDelete" title="Delete" aria-label="Delete">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+      <div class="tr-count"><span id="trWords">0 words</span><span class="muted"> · editable — changes save automatically</span></div>
+      <textarea id="trText" class="tr-editor" spellcheck="false" placeholder="Transcript text…" dir="auto"></textarea>
+    </section>
+
+<!-- SETTINGS -->
+    <section id="view-settings" class="view" hidden>
+      <div class="page-head">
+        <div><div class="micro">PREFERENCES</div><h1 class="page-title">SETTINGS</h1></div>
+        <span class="micro" id="saveState">SAVED</span>
+      </div>
+
+      <div class="settings-card">
+        <div class="card-head"><h3>API key</h3><span class="micro">GOOGLE AI STUDIO</span></div>
+        <p class="muted small">Create a free key at <a href="#" id="linkAiStudio">aistudio.google.com/apikey</a>. It is stored encrypted on this PC (Windows DPAPI).</p>
+        <div class="field-row">
+          <input id="setApiKey" type="password" placeholder="Paste your API key…" autocomplete="off" />
+          <button class="pill-btn" id="btnShowKey" type="button">Show</button>
+          <button class="pill-btn" id="btnClearKey" type="button">Remove</button>
+        </div>
+        <div class="field-row">
+          <button class="pill-btn dark" id="btnTestKey" type="button">Test key &amp; list models</button>
+          <span id="testResult" class="muted small"></span>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="card-head"><h3>Dictation</h3><span class="micro">LIVE</span></div>
+        <div class="grid-2">
+          <label class="field"><span>Hotkey (works everywhere)</span><select id="selTrigger"></select></label>
+          <label class="field"><span>Microphone</span><select id="selMic"></select></label>
+          <label class="field"><span>Language / لهجة</span><select id="selLanguage"></select></label>
+          <label class="field"><span>Custom vocabulary <small>(comma separated)</small></span><input id="inpVocab" type="text" placeholder="Gemini, Voxie, Kubernetes…" /></label>
+        </div>
+        <div class="switch-list">
+          <label class="switch"><span><b>Type into the focused app</b><small>Live text lands at your cursor as you speak</small></span><input type="checkbox" id="chkTypeFocused" /><i></i></label>
+          <label class="switch"><span><b>Paste on stop</b><small>When not typing live, paste the final text at the cursor</small></span><input type="checkbox" id="chkPasteStop" /><i></i></label>
+          <label class="switch"><span><b>Restore clipboard</b><small>Put back whatever you had copied before pasting</small></span><input type="checkbox" id="chkRestoreClip" /><i></i></label>
+          <label class="switch"><span><b>Start with Windows</b><small>Keeps the hotkey working in the background</small></span><input type="checkbox" id="chkAutostart" /><i></i></label>
+          <label class="switch"><span><b>Close = hide to tray</b><small>Quit from the tray icon</small></span><input type="checkbox" id="chkCloseTray" /><i></i></label>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="card-head"><h3>Models</h3><span class="micro">GEMINI</span></div>
+        <div class="grid-2">
+          <label class="field"><span>Live model</span><select id="selLiveModel"></select><input id="customLiveModel" type="text" placeholder="Custom live model ID (optional)" /></label>
+          <label class="field"><span>File model</span><select id="selFileModel"></select><input id="customFileModel" type="text" placeholder="Custom file model ID (optional)" /></label>
+          <label class="field"><span>Accuracy mode</span>
+            <select id="selQuality">
+              <option value="accurate">High accuracy — Gemini 3.5 Flash</option>
+              <option value="selected">Use selected file model (faster)</option>
+            </select>
+          </label>
+        </div>
+        <div class="checks-inline">
+          <label class="check"><input type="checkbox" id="chkTimestamps" /> <span>Timestamps <small>[mm:ss]</small></span></label>
+          <label class="check"><input type="checkbox" id="chkDiarization" /> <span>Speaker labels</span></label>
+        </div>
+        <div class="quota-grid">
+          <div class="quota-box"><h4>FILE MODEL LIMITS</h4><div id="quotaFileRows"></div></div>
+          <div class="quota-box"><h4>LIVE MODEL LIMITS</h4><div id="quotaLiveRows"></div></div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="card-head"><h3>Data</h3><span class="micro">LOCAL ONLY</span></div>
+        <p class="muted small">Library folder: <span id="libraryPath" class="mono">…</span></p>
+        <p class="muted small">Transcripts and audio stay on this PC. The floating pill shows state without stealing focus.</p>
+        <div class="field-row"><button class="pill-btn" id="btnCheckUpdates" type="button">Check for updates</button><button class="pill-btn" id="btnOpenLibrary" type="button">Open folder</button><button class="pill-btn danger" id="btnClearHistory" type="button">Delete all takes</button></div>
+      </div>
+    </section>
+</main>
+    <div id="playerBar" hidden>
+      <div class="player-thumb" id="playerThumb">♪</div>
+      <div class="player-titles"><div id="playerTitle">—</div><div id="playerSub" class="muted">—</div></div>
+      <button class="icon-btn small" id="playerBookmark" title="Bookmark" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      <button class="icon-btn small" id="playerPrev" title="Previous" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button class="play-btn" id="playerPlay" title="Play / pause" aria-label="Play or pause"><svg id="playerPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="icon-btn small" id="playerNext" title="Next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14L14.5 12z"/></svg></button>
+      <span class="player-time" id="playerCur">0:00</span>
+      <input type="range" id="playerSeek" min="0" max="1000" value="0" aria-label="Seek" />
+      <span class="player-time" id="playerDur">0:00</span>
+      <button class="speed-btn" id="playerSpeed" title="Playback speed">1×</button>
+    </div>
+</div>
+
+<div id="dragOverlay" hidden>
+  <div class="drag-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+    <p class="drop-title">DROP.</p>
+    <small>MP3 · WAV · M4A · OGG · WEBM · FLAC · MP4</small>
+  </div>
+</div>
+
+<div id="splash">
+  <div class="splash-glyph" aria-hidden="true"></div>
+  <div class="splash-word">Voxie</div>
+  <div class="splash-tag">voice, in text.</div>
+  <div class="splash-bar"><span></span></div>
+</div>
+
+<div id="toasts"></div>
+<audio id="audioEl" preload="metadata"></audio>
+<script src="models-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

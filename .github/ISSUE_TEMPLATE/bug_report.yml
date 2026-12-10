@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a problem with Voxie
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: "e.g. 1. Press F9 in Chrome 2. Say '...' 3. Text appeared as '...'"
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Voxie version
+      placeholder: e.g. 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version & app
+      description: "Which app were you dictating into (browser, Word, ...)?"
+      placeholder: "Windows 11 24H2, Chrome"
+  - type: input
+    id: settings
+    attributes:
+      label: Relevant settings
+      description: "Hotkey, live/file model, language, microphone. NEVER paste your API key."
+      placeholder: "F9 toggle, gemini-3.5-transcribe-live, Arabic (Egyptian)"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error text / screenshots
+      description: Copy any toast error text here.

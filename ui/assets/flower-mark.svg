@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g fill="#FF6B2C">
+    <ellipse cx="256" cy="150" rx="74" ry="108" transform="rotate(-90 256 256)"/>
+    <ellipse cx="256" cy="150" rx="74" ry="108" transform="rotate(-30 256 256)"/>
+    <ellipse cx="256" cy="150" rx="74" ry="108" transform="rotate(30 256 256)"/>
+    <ellipse cx="256" cy="150" rx="74" ry="108" transform="rotate(90 256 256)"/>
+    <ellipse cx="256" cy="150" rx="74" ry="108" transform="rotate(150 256 256)"/>
+    <ellipse cx="256" cy="150" rx="74" ry="108" transform="rotate(210 256 256)"/>
+  </g>
+  <circle cx="256" cy="256" r="34" fill="#FAF4E8"/>
+</svg>

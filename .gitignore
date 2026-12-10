@@ -1,0 +1,44 @@
+# Rust / Tauri
+/src-tauri/target/
+**/*.pdb
+*.d
+
+# Node / tooling
+/node_modules/
+.tauri-cli/
+preview-server.js
+check-ui-ids.js
+
+# Local secrets & signing keys — NEVER commit
+.apikey.local
+.updater-key.json
+.updater-key.json.pub
+.updater-keypassword.txt
+*signing*key*
+*.key
+.env
+.env.local
+
+# Binaries & build outputs
+*.exe
+*.msi
+*.bak
+build*.log
+
+# QA / scratch files
+/qa-*.png
+/qa-*.jpg
+TASKS-*.md
+gen_orb*.py
+gen_ox_*.py
+test-voice.wav
+.qa-pid.txt
+
+# OS / editors
+.playwright-mcp/
+/opencode-ip-rotator/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
