@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/v01dst/voxie/discussions
+    about: Usage questions and open-ended discussion live in Discussions, not Issues.
+  - name: Download the latest release
+    url: https://github.com/v01dst/voxie/releases/latest
+    about: Please reproduce on the latest release before filing a bug.

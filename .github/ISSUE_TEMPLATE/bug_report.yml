@@ -10,6 +10,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
     id: repro
     attributes:
       label: Steps to reproduce
