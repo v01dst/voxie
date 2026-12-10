@@ -5,6 +5,13 @@ All notable changes to Voxie are documented here. This project follows
 
 ## [Unreleased]
 
+### Changed
+
+- License changed from MIT to **Apache License 2.0**.
+- `main` is now a protected branch: changes land via PR with green CI.
+- GitHub Discussions enabled for questions; issue templates now require
+  expected-vs-actual behavior.
+
 ## [0.2.0] — 2026-12-10
 
 ### Added
