@@ -27,7 +27,7 @@ chrono = "0.4"
 cpal = "0.15"
 arboard = "3"
 winreg = "0.52"
-rfd = "0.15"
+rfd = "0.18"
 windows-sys = { version = "0.59", features = [
   "Win32_Foundation",
   "Win32_Security_Cryptography",
